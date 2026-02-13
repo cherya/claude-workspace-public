@@ -13,7 +13,7 @@ GitHub: https://github.com/nuclearthinking/takopi
 - Python 3.10+
 - uv (Python package manager)
 - Telegram Bot Token (from [@BotFather](https://t.me/BotFather))
-- Anthropic API Key
+- Claude Code installed and authenticated (via `claude login`)
 
 ## Step 1: Install uv
 
@@ -29,23 +29,29 @@ uv tool install takopi
 
 ## Step 3: Configure
 
-Create `~/.takopi/config.toml`:
+Create `~/.takopi/takopi.toml`:
 
 ```toml
-[bot]
-token = "your-telegram-bot-token"
-allowed_users = [123456789]  # Your Telegram user ID
+default_engine = "claude"
+transport = "telegram"
 
-[anthropic]
-api_key = "your-anthropic-api-key"
-model = "claude-sonnet-4-20250514"
+[transports.telegram]
+bot_token = "YOUR_BOT_TOKEN"  # From @BotFather
+chat_id = -123456789          # Your chat ID
+allowed_user_ids = [123456789]  # Your Telegram user ID
 
-[claude_code]
-enabled = true
-working_directory = "/home/ubuntu/claude-workspace"
+[projects.default]
+path = "/home/ubuntu/claude-workspace"
+default_engine = "claude"
+
+[claude]
+dangerously_skip_permissions = true
+allowed_tools = ["Bash", "Read", "Edit", "Write"]
 ```
 
 To get your Telegram user ID, message [@userinfobot](https://t.me/userinfobot).
+
+**Note:** Takopi uses Claude Code CLI under the hood. Make sure you've run `claude login` first to authenticate via OAuth.
 
 ## Step 4: Create Start Script
 

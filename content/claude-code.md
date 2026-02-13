@@ -19,17 +19,23 @@ npm install -g @anthropic-ai/claude-code
 
 ## Step 2: Authenticate
 
-Option A: API Key
+**Option A: OAuth via Claude Max (recommended)**
+
+```bash
+claude login
+```
+
+This opens a browser for OAuth authentication. Uses your Claude Max subscription — no per-token billing.
+
+Credentials stored in `~/.claude/.credentials.json`.
+
+**Option B: API Key**
 
 ```bash
 export ANTHROPIC_API_KEY="your-api-key"
 ```
 
-Option B: OAuth (opens browser)
-
-```bash
-claude login
-```
+Pay-per-token via Anthropic API.
 
 ## Step 3: Run
 
@@ -104,11 +110,12 @@ Add to `~/.claude.json`:
 
 ```
 ~/.claude/
-├── cache/           # Cached data
-├── projects/        # Project metadata
-├── todos/           # Task lists
-├── history.jsonl    # Conversation history
-└── stats-cache.json # Usage statistics
+├── .credentials.json # OAuth tokens (if using claude login)
+├── cache/            # Cached data
+├── projects/         # Project metadata
+├── todos/            # Task lists
+├── history.jsonl     # Conversation history
+└── stats-cache.json  # Usage statistics
 ```
 
 ## Useful Commands
